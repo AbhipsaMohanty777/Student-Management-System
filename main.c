@@ -18,7 +18,8 @@ int main(){
     printf(" 1. Add Student\n");
     printf(" 2. Display Students\n");
     printf(" 3. Search Student\n");
-    printf(" 4. Exit\n");    
+    printf(" 4.  Update Student\n");
+    printf(" 5. Exit\n");    
     printf("Enter your Choice:");
     scanf("%d" , &Choice);   
     switch(Choice){
@@ -76,10 +77,35 @@ int main(){
         printf("Student not Found");
         }
       break;
-      case 4:printf("Exiting");
+      case 4:
+      Found = 0 ;
+      printf("Enter Student ID to update:");
+      scanf("%d" , &searchId);
+      for(int i=0 ; i<n ; i++){
+        if(students[i].ID == searchId){
+         printf("Student ID :%d\n" , students[i].ID);
+         printf("Student Name:%s\n", students[i].Name );
+         printf("Student Age:%d\n", students[i].Age );
+         printf("Student Mark:%f\n",students[i].Marks );
+         printf("Enter New Name:");
+         getchar();
+         fgets(students[i].Name , 100 , stdin);
+         printf("Enter New Age:");
+         scanf("%d" , &students[i].Age);
+         printf("Enter New Marks:");
+         scanf("%f" ,&students[i].Marks );
+         printf("Student details updated successfully!\n");
+         Found = 1 ;
+        }
+      }
+      if(Found == 0){
+        printf("Student not found!\n");
+      }
+      break;
+      case 5 :printf("Exiting");
       break;
       default:printf("Invalid Choice");
        
     }
-  }while(Choice!=4);
+  }while(Choice!=5);
 }  
