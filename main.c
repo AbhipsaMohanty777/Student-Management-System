@@ -9,6 +9,7 @@ struct Student{
 int main(){
   int n = 0 ;
   int i ;
+  int j ;
   int Choice ;
   int NewStudents ;
   int searchId;
@@ -18,8 +19,9 @@ int main(){
     printf(" 1. Add Student\n");
     printf(" 2. Display Students\n");
     printf(" 3. Search Student\n");
-    printf(" 4.  Update Student\n");
-    printf(" 5. Exit\n");    
+    printf(" 4. Update Student\n");
+    printf(" 5. Delete Student\n");
+    printf(" 6. Exit\n");    
     printf("Enter your Choice:");
     scanf("%d" , &Choice);   
     switch(Choice){
@@ -102,10 +104,30 @@ int main(){
         printf("Student not found!\n");
       }
       break;
-      case 5 :printf("Exiting");
+      case 5:
+      Found = 0;
+      printf("Enter Student ID to delete:");
+      scanf("%d" , &searchId);
+      for(i = 0 ; i<n ; i++){
+        if(students[i].ID == searchId){
+          for(j = i ; j < n-i ; j++){
+            students[j] = students[j + 1];
+          }
+          n -- ;
+          Found = 1 ;
+         printf("Student deleted successfully!\n");
+        }
+        
+        }
+        if(Found == 0){
+          printf("Student Not Found!\n");
+
+      }
+       break; 
+      case 6 :printf("Exiting");
       break;
       default:printf("Invalid Choice");
        
     }
-  }while(Choice!=5);
+  }while(Choice!=6);
 }  
